@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JourneyAura — Pakistan Tour & Curated Journeys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f6f2ea;
+      --bg-card: rgba(255, 253, 249, 0.84);
+      --bg-soft: rgba(242, 236, 225, 0.9);
+      --gold: #a67c1e;
+      --gold-dark: #7d5b10;
+      --gold-light: #f6eed9;
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.14);
+      --navy-deep: #0b192c;
+      --navy-mid: #132742;
+      --text-main: #161e29;
+      --text-muted: #465466;
+      --border-soft: rgba(22, 30, 41, 0.14);
+      --border-gold: rgba(166, 124, 30, 0.4);
+      --shadow-soft: 0 20px 44px -16px rgba(22, 30, 41, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(to bottom, rgba(246, 242, 234, 0.58), rgba(246, 242, 234, 0.68)),
+        url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1920&q=90');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes textSlideRight {
+      from {
+        opacity: 0;
+        transform: translateX(-24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes imageZoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateX(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .text-anim-1 { animation: textSlideRight 0.65s ease both; }
+    .text-anim-2 { animation: textSlideRight 0.75s 0.1s ease both; }
+    .text-anim-3 { animation: textSlideRight 0.75s 0.2s ease both; }
+    .text-anim-4 { animation: textSlideRight 0.75s 0.3s ease both; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(246, 242, 234, 0.82);
+      border-bottom: 1px solid var(--border-soft);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(246, 242, 234, 0.95);
+      box-shadow: 0 8px 24px rgba(22, 30, 41, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.82rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .logo-badge {
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      color: var(--gold-dark);
+      background: var(--gold-light);
+      transition: transform 0.4s ease;
+    }
+
+    .logo:hover .logo-badge {
+      transform: rotate(90deg);
+    }
+
+    .pak-tour-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.26rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(1, 65, 28, 0.09);
+      border: 1px solid rgba(1, 65, 28, 0.28);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #01411c;
+      letter-spacing: 0.02em;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.45rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.25s;
+      white-space: nowrap;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.28s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-dark);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c6982b, #9e7316, #c6982b);
+      background-size: 200% 200%;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s, background-position 0.4s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow: 0 12px 24px rgba(166, 124, 30, 0.32);
+    }
+
+    .btn-outline {
+      background: rgba(255, 253, 249, 0.88);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 7.4rem 1.5rem 3.8rem;
+      background:
+        linear-gradient(105deg, rgba(246, 242, 234, 0.82) 0%, rgba(246, 242, 234, 0.56) 54%, rgba(246, 242, 234, 0.32) 100%),
+        url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1920&q=90');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(246, 238, 217, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-dark);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.1rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.45rem);
+      line-height: 1.07;
+      margin-bottom: 1.1rem;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.78);
+    }
+
+    .hero h1 em {
+      color: var(--gold-dark);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: #1f2937;
+      max-width: 590px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 540px;
+      padding: 1.1rem 1.25rem;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+    }
+
+    .stat h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold-dark);
+      line-height: 1.1;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-showcase {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-soft);
+      animation: fadeSlideUp 0.9s 0.25s ease both, floatSlow 6s ease-in-out 1.2s infinite;
+    }
+
+    .hero-showcase img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 0.95rem;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-showcase:hover img {
+      transform: scale(1.03);
+    }
+
+    .showcase-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.26rem 0.78rem;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid var(--border-gold);
+      display: inline-block;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.3rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      line-height: 1.12;
+    }
+
+    .section-header h2 span {
+      color: var(--gold-dark);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 580px;
+      font-size: 0.95rem;
+    }
+
+    /* City / Place + Budget Search Box */
+    .ai-match-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ai-search-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr auto auto;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .ai-input, .ai-select, .ai-textarea {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 0.72rem 0.92rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ai-input:focus, .ai-select:focus, .ai-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(166, 124, 30, 0.14);
+    }
+
+    .ai-result-banner {
+      margin-top: 0.9rem;
+      padding: 0.78rem 1rem;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      color: var(--teal);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      animation: panelFadeIn 0.35s ease;
+    }
+
+    .ai-result-banner.show {
+      display: block;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: rgba(255, 253, 249, 0.88);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.24s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--gold);
+      color: #ffffff;
+      border-color: var(--gold);
+      font-weight: 600;
+      transform: translateY(-1px);
+    }
+
+    .action-toast {
+      display: inline-block;
+      margin-bottom: 1.1rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(15, 118, 110, 0.3);
+      color: var(--teal);
+      font-size: 0.85rem;
+      font-weight: 600;
+      animation: panelFadeIn 0.3s ease;
+    }
+
+    /* Destinations Grid */
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+      perspective: 1100px;
+    }
+
+    .place-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      animation: fadeSlideUp 0.55s ease both;
+    }
+
+    .place-card.dynamic-match {
+      border-color: var(--gold);
+      box-shadow: 0 22px 46px -14px rgba(166, 124, 30, 0.28);
+    }
+
+    .place-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 26px 52px -16px rgba(22, 30, 41, 0.26);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 225px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .place-card:hover .card-img-wrap img {
+      transform: scale(1.09);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .badge-light {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .badge-season {
+      background: var(--gold);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-region {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.05rem;
+      flex: 1;
+    }
+
+    .card-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      padding: 0.75rem;
+      border-radius: 14px;
+      background: rgba(246, 242, 234, 0.88);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 1.05rem;
+      font-size: 0.82rem;
+    }
+
+    .spec-item span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .spec-item strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 0.74rem;
+      border-radius: 12px;
+      background: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-dark);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .card-btn:hover {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    /* Full-Page Split Explore Guide View (Left Description + Right Images) */
+    .full-guide-page {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background:
+        linear-gradient(to bottom, rgba(246, 242, 234, 0.92), rgba(246, 242, 234, 0.96)),
+        url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1920&q=90');
+      background-size: cover;
+      background-position: center;
+      overflow-y: auto;
+      display: none;
+      padding: 1.4rem 1.5rem 3.5rem;
+    }
+
+    .full-guide-page.open {
+      display: block;
+      animation: panelFadeIn 0.35s ease;
+    }
+
+    .guide-topbar {
+      max-width: 1280px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .guide-split-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    .guide-left-desc {
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .guide-left-desc h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.08;
+      margin-bottom: 0.7rem;
+    }
+
+    .guide-price-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.05rem 1.2rem;
+      border-radius: 16px;
+      background: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      margin: 1.2rem 0;
+    }
+
+    .guide-price-banner .price-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1.1;
+    }
+
+    .guide-package-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin: 0.9rem 0 1.3rem;
+      font-size: 0.87rem;
+      color: var(--text-main);
+    }
+
+    .guide-package-list li {
+      padding: 0.52rem 0.78rem;
+      border-radius: 10px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+    }
+
+    .guide-right-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      animation: imageZoomIn 0.65s ease both;
+    }
+
+    .guide-hero-vertical {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .guide-horizontal-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .guide-horizontal-row img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Season Experience Banner */
+    .season-wrapper {
+      background:
+        linear-gradient(115deg, rgba(255, 253, 249, 0.84) 0%, rgba(246, 242, 234, 0.72) 100%),
+        url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=85');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .season-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1.3rem 0 1.7rem;
+    }
+
+    .season-tab {
+      padding: 0.6rem 1.15rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.24s;
+    }
+
+    .season-tab.active {
+      background: var(--gold);
+      color: #ffffff;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .season-panel {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      animation: panelFadeIn 0.45s ease;
+    }
+
+    .season-panel img {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .season-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+
+    .season-highlights span {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      color: var(--teal);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* AI Trip Generator & Planner */
+    .ai-builder-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 1.45rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ai-builder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      margin-top: 0.85rem;
+    }
+
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .glass-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .itinerary-tabs {
+      display: flex;
+      gap: 0.55rem;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .itin-btn {
+      padding: 0.52rem 1rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .itin-btn.active {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1.55rem;
+      padding-bottom: 1.25rem;
+      border-left: 2px solid var(--border-gold);
+      animation: panelFadeIn 0.4s ease both;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      color: var(--gold-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Packing Checklist */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(22, 30, 41, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.85rem 0 1.15rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      transition: width 0.35s ease;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.62rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .check-item input {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Book Now Section */
+    .book-now-box {
+      background:
+        linear-gradient(135deg, rgba(255, 253, 249, 0.82) 0%, rgba(246, 242, 234, 0.72) 100%),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 2.8rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .book-now-box h2 {
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .book-now-box p {
+      color: #1f2937;
+      max-width: 580px;
+      margin: 0 auto 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .booking-form {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      text-align: left;
+    }
+
+    .booking-form .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .book-feedback {
+      margin-top: 1.1rem;
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(15, 118, 110, 0.35);
+      color: var(--teal);
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.3s ease;
+    }
+
+    .book-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated Reviews & Feedback Section */
+    .reviews-wrapper {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 2.3rem 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .review-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: 0 10px 24px rgba(22, 30, 41, 0.06);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      animation: fadeSlideUp 0.5s ease both;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-gold);
+    }
+
+    .review-stars {
+      color: #c6982b;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .review-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .review-meta {
+      font-size: 0.76rem;
+      color: var(--gold-dark);
+    }
+
+    .review-form-box {
+      background: rgba(246, 242, 234, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 1.4rem;
+    }
+
+    .review-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .review-form-grid .full-span {
+      grid-column: 1 / -1;
+    }
+
+    /* Floating AI Travel Assistant */
+    .ai-chat-fab {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      z-index: 1500;
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.78rem 1.2rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.32);
+    }
+
+    .ai-chat-window {
+      position: fixed;
+      bottom: 4.6rem;
+      right: 1.2rem;
+      width: 345px;
+      max-width: calc(100vw - 1.8rem);
+      background: #ffffff;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      box-shadow: var(--shadow-soft);
+      z-index: 1500;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: panelFadeIn 0.25s ease;
+    }
+
+    .ai-chat-window.open {
+      display: flex;
+    }
+
+    .ai-chat-header {
+      background: #f2ece1;
+      padding: 0.85rem 1.05rem;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .ai-chat-body {
+      padding: 0.85rem;
+      height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .chat-msg {
+      padding: 0.62rem 0.82rem;
+      border-radius: 14px;
+      max-width: 86%;
+      line-height: 1.45;
+    }
+
+    .chat-msg.bot {
+      background: var(--bg-page);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background: var(--gold);
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .ai-chat-form {
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.68rem;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-page);
+    }
+
+    .ai-chat-form input {
+      flex: 1;
+      padding: 0.52rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    /* Dark Blue Footer with Light Text */
+    footer {
+      border-top: 2px solid rgba(212, 175, 55, 0.35);
+      background: linear-gradient(180deg, var(--navy-mid), var(--navy-deep));
+      padding: 3.6rem 1.5rem 1.7rem;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 2.1rem;
+      padding-bottom: 2.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    footer .logo {
+      color: #f8fafc;
+    }
+
+    footer .logo span {
+      color: #f3d98b;
+    }
+
+    footer .logo-badge {
+      background: rgba(243, 217, 139, 0.14);
+      border-color: #f3d98b;
+      color: #f3d98b;
+    }
+
+    .footer-brand p {
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      max-width: 340px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      color: #f3d98b;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.22s, transform 0.22s;
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: #f3d98b;
+      transform: translateX(4px);
+    }
+
+    .footer-note-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 1.05rem;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .footer-bottom {
+      padding-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    .footer-bottom strong {
+      color: #f3d98b;
+    }
+
+    @media (max-width: 1024px) {
+      .ai-search-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .guide-split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      nav ul {
+        display: none;
+      }
+      .hero-inner, .season-panel, .planner-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .ai-builder-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .review-form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        padding: 0.72rem 1rem;
+      }
+      .logo {
+        font-size: 1.35rem;
+      }
+      .pak-tour-pill {
+        font-size: 0.9rem;
+        padding: 0.2rem 0.6rem;
+      }
+      .btn-gold, .btn-outline {
+        padding: 0.62rem 1.05rem;
+        font-size: 0.82rem;
+      }
+      .hero {
+        padding: 6.4rem 1rem 2.8rem;
+      }
+      section {
+        padding: 3.4rem 1rem;
+      }
+      .destinations-grid {
+        grid-template-columns: 1fr;
+      }
+      .booking-form, .ai-builder-grid, .ai-search-grid, .guide-package-list, .guide-horizontal-row, .review-form-grid, .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .season-wrapper, .book-now-box, .reviews-wrapper, .guide-left-desc {
+        padding: 1.5rem 1.15rem;
+      }
+      .guide-hero-vertical {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation with Stylish "Pakistan Tour" + Flag Icon -->
+  <header id="mainHeader">
+    <div class="nav-container">
+      <div class="brand-group">
+        <a href="#" class="logo">
+          <span class="logo-badge">✦</span>
+          Journey<span>Aura</span>
+        </a>
+        <span class="pak-tour-pill">
+          <svg width="20" height="14" viewBox="0 0 30 20" aria-label="Pakistan Flag" style="border-radius: 2px; box-shadow: 0 0 0 1px rgba(1,65,28,0.25);">
+            <rect width="7.5" height="20" fill="#ffffff" />
+            <rect x="7.5" width="22.5" height="20" fill="#01411C" />
+            <circle cx="19.5" cy="10" r="5.2" fill="#ffffff" />
+            <circle cx="21.1" cy="8.6" r="4.5" fill="#01411C" />
+            <polygon points="22.3,6.4 22.9,8.1 24.7,8.1 23.2,9.2 23.8,10.9 22.3,9.8 20.8,10.9 21.4,9.2 19.9,8.1 21.7,8.1" fill="#ffffff" />
+          </svg>
+          Pakistan Tour
+        </span>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#destinations">Places & Packages</a></li>
+          <li><a href="#seasons">Seasons</a></li>
+          <li><a href="#itineraries">AI Planner</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </nav>
+      <a href="#book-now" class="btn-gold">Book Now →</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="max-width: 100%;">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow text-anim-1">✦ Pakistan Tour • Curated Travel & Cultural Atlas</div>
+        <h1 class="text-anim-2">From <em>Karakoram Peaks</em> to Royal Mughal Cities.</h1>
+        <p class="text-anim-3">
+          Discover Pakistan’s timeless beauty through curated seasonal guides, complete tour packages, and transparent trip pricing—from Hunza and Skardu to Lahore, Islamabad, and Bahawalpur.
+        </p>
+        <div class="hero-actions text-anim-4">
+          <a href="#destinations" class="btn-gold">Search Places & Packages</a>
+          <a href="#itineraries" class="btn-outline">Try AI Trip Planner</a>
+        </div>
+        <div class="hero-stats text-anim-4">
+          <div class="stat">
+            <h4>Any City</h4>
+            <span>Instant Package Card</span>
+          </div>
+          <div class="stat">
+            <h4>4 Seasons</h4>
+            <span>Weather & Travel Windows</span>
+          </div>
+          <div class="stat">
+            <h4>PKR 22k+</h4>
+            <span>All-Inclusive Starting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <img
+          src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?auto=format&fit=crop&w=900&q=85"
+          alt="Hunza Valley Peaks in Northern Pakistan"
+          onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85'"
+        />
+        <div class="showcase-meta">
+          <span class="tag-pill">Featured Package • PKR 48,000</span>
+          <span style="font-size: 0.82rem; font-weight: 600; color: var(--gold-dark);">5 Days • Apr – Oct</span>
+        </div>
+        <h3 style="font-size: 1.55rem; margin-bottom: 0.3rem;">Hunza & Passu Cathedral</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0;">
+          Scenic, crisp guides with a warm, traveler-friendly flow.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations Showcase + Dynamic Any-City Search -->
+  <section id="destinations" class="reveal">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">✦ Curated Places & Packages</div>
+        <h2>Search <span>Any City or Place</span> & Tour Packages</h2>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Places</button>
+        <button class="filter-btn" data-filter="mountains">Northern Valleys</button>
+        <button class="filter-btn" data-filter="cities">Heritage & Capital Cities</button>
+      </div>
+    </div>
+
+    <!-- Search Bar: Shows existing places AND creates a live card for any newly typed city/place -->
+    <div class="ai-match-box">
+      <div class="ai-search-grid">
+        <input
+          type="text"
+          id="citySearchInput"
+          class="ai-input"
+          placeholder="Search any city or place (e.g., Bahawalpur, Multan, Murree, Hunza)..."
+        />
+        <select id="budgetFilterSelect" class="ai-select">
+          <option value="999999">Any Budget (PKR)</option>
+          <option value="30000">Around PKR 22k – 30k</option>
+          <option value="45000">Around PKR 32k – 45k</option>
+          <option value="65000">Up to PKR 65,000</option>
+        </select>
+        <select id="moodSeason" class="ai-select">
+          <option value="any">Any Season</option>
+          <option value="spring">Spring (Mar–Apr)</option>
+          <option value="summer">Summer (May–Aug)</option>
+          <option value="autumn">Autumn (Sep–Nov)</option>
+          <option value="winter">Winter (Dec–Feb)</option>
+        </select>
+        <button type="button" class="btn-gold" id="matchBtn">✦ Search Places</button>
+        <button type="button" class="btn-outline" id="resetMatchBtn">Reset</button>
+      </div>
+      <div class="ai-result-banner" id="aiMatchResult"></div>
+    </div>
+
+    <div class="destinations-grid" id="destinationsGrid"></div>
+  </section>
+
+  <!-- Seasonal Travel Guide -->
+  <section id="seasons" class="reveal">
+    <div class="season-wrapper">
+      <div class="eyebrow">✦ Seasonal Intelligence</div>
+      <h2 style="font-size: clamp(2rem, 3.8vw, 2.9rem);">When to Visit <span>Pakistan</span></h2>
+      <p class="section-subtitle">
+        Pakistan transforms with every season—from blooming valleys to golden autumn and mild city winters.
+      </p>
+
+      <div class="season-tabs" id="seasonTabs">
+        <button class="season-tab active" data-season="spring">🌸 Spring (Mar – Apr)</button>
+        <button class="season-tab" data-season="summer">☀️ Summer (May – Aug)</button>
+        <button class="season-tab" data-season="autumn">🍂 Autumn (Sep – Nov)</button>
+        <button class="season-tab" data-season="winter">❄️ Winter (Dec – Feb)</button>
+      </div>
+
+      <div class="season-panel" id="seasonPanel"></div>
+    </div>
+  </section>
+
+  <!-- AI Trip & Packing Generator + Curated Itineraries -->
+  <section id="itineraries" class="reveal">
+    <div class="section-header" style="margin-bottom: 1.35rem;">
+      <div>
+        <div class="eyebrow">✦ Frontend AI Planner & Essentials</div>
+        <h2>Smart <span>Itineraries</span> & Packing</h2>
+        <p class="section-subtitle" style="margin-top: 0.45rem;">
+          Generate a custom day-by-day plan with estimated package cost and smart packing gear right in your browser.
+        </p>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn" id="shareTripBtn">🔗 Share Link</button>
+        <button type="button" class="btn-gold" id="downloadSummaryBtn">⬇ Download Trip Summary</button>
+      </div>
+    </div>
+
+    <div style="min-height: 2.1rem;">
+      <span id="tripActionStatus"></span>
+    </div>
+
+    <div class="ai-builder-card">
+      <strong style="font-size: 0.95rem; color: var(--gold-dark);">✦ AI Custom Trip, Package Cost & Packing Generator</strong>
+      <div class="ai-builder-grid">
+        <select id="aiDestSelect" class="ai-select">
+          <option value="hunza">Hunza Valley</option>
+          <option value="skardu">Skardu & Deosai</option>
+          <option value="swat">Swat & Kalam</option>
+          <option value="naltar">Naltar Valley</option>
+          <option value="lahore">Lahore</option>
+          <option value="islamabad">Islamabad</option>
+        </select>
+
+        <select id="aiDaysSelect" class="ai-select">
+          <option value="3">3 Days Trip</option>
+          <option value="5" selected>5 Days Trip</option>
+          <option value="7">7 Days Trip</option>
+        </select>
+
+        <select id="aiWeatherSelect" class="ai-select">
+          <option value="mild">Mild / Pleasant Weather</option>
+          <option value="cold">Cold / High Altitude</option>
+          <option value="snow">Winter / Snow Conditions</option>
+        </select>
+
+        <button type="button" class="btn-gold" id="generateAiPlanBtn">Generate AI Plan</button>
+      </div>
+    </div>
+
+    <div class="planner-grid">
+      <div class="glass-box">
+        <div class="itinerary-tabs" id="itineraryTabs">
+          <button class="itin-btn active" data-plan="north">7-Day Northern Explorer</button>
+          <button class="itin-btn" data-plan="cities">4-Day Lahore & Islamabad Heritage</button>
+          <button class="itin-btn" data-plan="swat">3-Day Swat & Kalam Escape</button>
+          <button class="itin-btn" data-plan="custom" id="customTabBtn" style="display:none;">✦ AI Custom Plan</button>
+        </div>
+        <div id="itineraryContent"></div>
+      </div>
+
+      <div class="glass-box" id="checklist">
+        <h3 style="font-size: 1.65rem; margin-bottom: 0.2rem;">Travel Essentials</h3>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">
+          Check your packing progress (<strong id="packCount" style="color: var(--gold-dark);">2/8</strong> ready)
+        </p>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="check-list" id="checkList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Now Section -->
+  <section id="book-now" class="reveal">
+    <div class="book-now-box">
+      <div class="eyebrow">✦ Plan Your Journey</div>
+      <h2>Ready to Start Your <span>JourneyAura</span> Trip?</h2>
+      <p>
+        Whether you are dreaming of northern valleys, historic cities, or custom destinations across Pakistan, share your trip details below to reserve your complete package.
+      </p>
+
+      <form class="booking-form" id="bookingForm">
+        <input type="text" id="bookName" class="ai-input" placeholder="Your Full Name" required />
+        <input type="text" id="bookContact" class="ai-input" placeholder="Phone or WhatsApp Number" required />
+        <select id="bookPlace" class="ai-select">
+          <option value="Hunza Valley (PKR 48,000)">Hunza Valley — Complete Package (PKR 48,000)</option>
+          <option value="Skardu & Deosai (PKR 56,000)">Skardu & Deosai — Complete Package (PKR 56,000)</option>
+          <option value="Swat & Kalam (PKR 32,000)">Swat & Kalam — Complete Package (PKR 32,000)</option>
+          <option value="Naltar Valley (PKR 38,000)">Naltar Valley — Complete Package (PKR 38,000)</option>
+          <option value="Lahore Heritage (PKR 24,000)">Lahore Heritage — Complete Package (PKR 24,000)</option>
+          <option value="Islamabad Escape (PKR 22,000)">Islamabad Escape — Complete Package (PKR 22,000)</option>
+        </select>
+        <input type="number" id="bookDays" class="ai-input" min="1" max="30" value="5" placeholder="Number of Days" />
+        <div class="full-span" style="text-align: center; margin-top: 0.35rem;">
+          <button type="submit" class="btn-gold" id="bookNowBtn" style="padding: 0.82rem 2.1rem; font-size: 0.95rem;">
+            Book Now
+          </button>
+        </div>
+      </form>
+
+      <div>
+        <div class="book-feedback" id="bookFeedback">Thank you! Our team will contact you soon.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Traveler Reviews & Feedback Section -->
+  <section id="reviews" class="reveal">
+    <div class="reviews-wrapper">
+      <div class="section-header" style="margin-bottom: 1.5rem;">
+        <div>
+          <div class="eyebrow">✦ Traveler Stories & Feedback</div>
+          <h2>What Travelers Say About <span>JourneyAura</span></h2>
+        </div>
+        <span class="tag-pill">★ 4.9 / 5 Rated Experiences</span>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid"></div>
+
+      <div class="review-form-box">
+        <strong style="font-size: 0.95rem; color: var(--gold-dark);">✦ Share Your Travel Feedback</strong>
+        <form class="review-form-grid" id="reviewForm">
+          <input type="text" id="revName" class="ai-input" placeholder="Your Name" required />
+          <input type="text" id="revTrip" class="ai-input" placeholder="Visited Place (e.g., Hunza, Lahore)" required />
+          <select id="revRating" class="ai-select">
+            <option value="★★★★★">★★★★★ (5/5)</option>
+            <option value="★★★★☆">★★★★☆ (4/5)</option>
+            <option value="★★★★★">★★★★★ (Loved the Trip)</option>
+          </select>
+          <textarea id="revComment" rows="2" class="ai-textarea full-span" placeholder="Write your review or feedback about the route, guide, or package..." required></textarea>
+          <div class="full-span" style="text-align: right;">
+            <button type="submit" class="btn-gold">Post Review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Page Split Explore Guide View -->
+  <div class="full-guide-page" id="fullGuidePage">
+    <div class="guide-topbar">
+      <div class="brand-group">
+        <a href="#" class="logo" onclick="closeFullGuide(); return false;">
+          <span class="logo-badge">✦</span>
+          Journey<span>Aura</span>
+        </a>
+        <span class="pak-tour-pill">Pakistan Tour</span>
+      </div>
+      <button type="button" class="btn-outline" onclick="closeFullGuide()">← Back to All Places</button>
+    </div>
+
+    <div class="guide-split-layout" id="guideSplitContent"></div>
+  </div>
+
+  <!-- Floating AI Travel Assistant -->
+  <button type="button" class="ai-chat-fab" id="chatToggleBtn">✦ AI Travel Assistant</button>
+  <div class="ai-chat-window" id="chatWindow">
+    <div class="ai-chat-header">
+      <span>✦ JourneyAura AI Guide</span>
+      <button type="button" id="chatCloseBtn" style="background:none;border:none;font-size:1.1rem;cursor:pointer;color:var(--text-main);">✕</button>
+    </div>
+    <div class="ai-chat-body" id="chatBody">
+      <div class="chat-msg bot">
+        Assalam-o-Alaikum! Search any city or place in the Packages bar—even new cities like <strong>Bahawalpur</strong> or <strong>Multan</strong> get an instant tour guide card!
+      </div>
+    </div>
+    <form class="ai-chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask about places or package prices..." required />
+      <button type="submit" class="btn-gold" style="padding: 0.5rem 0.85rem; border-radius: 10px;">Send</button>
+    </form>
+  </div>
+
+  <!-- Dark Blue Footer with Light Text -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-badge">✦</span>
+            Journey<span>Aura</span>
+          </a>
+          <p>
+            Curated Pakistan tour guides, complete packages, and day-by-day routes across northern valleys and historic cities.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#destinations">Places &amp; Packages</a></li>
+            <li><a href="#seasons">Seasonal Guide</a></li>
+            <li><a href="#itineraries">AI Planner</a></li>
+            <li><a href="#reviews">Traveler Reviews</a></li>
+            <li><a href="#book-now">Book Now</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Top Packages</h4>
+          <ul class="footer-links">
+            <li><a href="#destinations" onclick="openFullGuide('hunza')">Hunza Valley — PKR 48,000</a></li>
+            <li><a href="#destinations" onclick="openFullGuide('skardu')">Skardu &amp; Deosai — PKR 56,000</a></li>
+            <li><a href="#destinations" onclick="openFullGuide('swat')">Swat &amp; Kalam — PKR 32,000</a></li>
+            <li><a href="#destinations" onclick="openFullGuide('lahore')">Lahore Heritage — PKR 24,000</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explorer’s Note</h4>
+          <div class="footer-note-box">
+            All packages include hotel accommodation, AC transport, daily breakfast, and local sightseeing support.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          <svg width="24" height="16" viewBox="0 0 30 20" aria-label="Pakistan Flag" style="border-radius: 3px; vertical-align: -3px; margin-right: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,0.25);">
+            <rect width="7.5" height="20" fill="#ffffff" />
+            <rect x="7.5" width="22.5" height="20" fill="#01411C" />
+            <circle cx="19.5" cy="10" r="5.2" fill="#ffffff" />
+            <circle cx="21.1" cy="8.6" r="4.5" fill="#01411C" />
+            <polygon points="22.3,6.4 22.9,8.1 24.7,8.1 23.2,9.2 23.8,10.9 22.3,9.8 20.8,10.9 21.4,9.2 19.9,8.1 21.7,8.1" fill="#ffffff" />
+          </svg>
+          <strong>JourneyAura Pakistan Tour</strong> — Curated Travel Guide &amp; Complete Tour Packages.
+        </p>
+        <span>Crafted with soft elegance &amp; smart frontend tools</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const baseDestinations = [
+      {
+        id: 'hunza',
+        category: 'mountains',
+        seasons: ['spring', 'summer', 'autumn'],
+        region: 'Gilgit-Baltistan • Karakoram',
+        title: 'Hunza Valley',
+        price: 48000,
+        priceLabel: 'PKR 48,000',
+        perDayRate: 9500,
+        season: 'Apr – Oct',
+        stay: '5 Days / 4 Nights',
+        climate: 'Crisp Alpine (8°C – 22°C)',
+        keywords: ['hunza', 'gilgit', 'lake', 'attabad', 'passu', 'karakoram', 'peak', 'mountains', 'peaceful', 'photography', 'blossom', 'autumn'],
+        shortDesc: 'Dramatic snow-capped peaks, turquoise waters of Attabad Lake, and centuries-old Baltit and Altit forts.',
+        fullDesc: 'Hunza Valley sits along the legendary Karakoram Highway, surrounded by Rakaposhi, Ultar Sar, and Passu Cones. Famous for warm hospitality, organic apricot orchards, and panoramic viewpoints like Eagle’s Nest Duikar.',
+        packageIncludes: ['4 Nights Deluxe Mountain Hotel', 'Private Prado / Coaster Transport', 'Daily Breakfast & 2 Bonfire Dinners', 'Attabad Lake Boat & Fort Entry', 'Dedicated Tour Guide & Fuel', '24/7 Trip Support'],
+        dayPlan: [
+          'Day 1: Departure from Islamabad via Hazara Motorway & Karakoram Highway to Chilas.',
+          'Day 2: Arrival in Karimabad Hunza, Rakaposhi Viewpoint & Baltit Fort sunset walk.',
+          'Day 3: Attabad Lake boating, Hussaini Suspension Bridge & Passu Cones.',
+          'Day 4: Eagle’s Nest Duikar sunrise & Altit Royal Garden exploration.',
+          'Day 5: Scenic drive back with riverside stops.'
+        ],
+        image: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1000&q=85',
+        gallery: [
+          'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85',
+        highlights: ['Attabad Lake', 'Passu Cones', 'Baltit Fort', 'Eagle’s Nest Sunrise', 'Hussaini Suspension Bridge']
+      },
+      {
+        id: 'islamabad',
+        category: 'cities',
+        seasons: ['spring', 'autumn', 'winter'],
+        region: 'Federal Capital • Potohar Plateau',
+        title: 'Islamabad',
+        price: 22000,
+        priceLabel: 'PKR 22,000',
+        perDayRate: 7200,
+        season: 'Oct – Apr',
+        stay: '3 Days / 2 Nights',
+        climate: 'Pleasant & Green (12°C – 26°C)',
+        keywords: ['islamabad', 'margalla', 'faisal mosque', 'hike', 'trail', 'capital', 'city', 'family', 'calm', 'green'],
+        shortDesc: 'Tree-lined avenues at the foothills of the Margalla Hills, anchored by the iconic Faisal Mosque.',
+        fullDesc: 'Islamabad blends serene mountain trails with modern cultural landmarks. From sunrise hikes on Trail 3 and Trail 5 to evening views over the capital from Daman-e-Koh and architectural visits to Faisal Mosque and Lok Virsa, it offers calm urban beauty.',
+        packageIncludes: ['2 Nights Boutique Sector F-7 Hotel', 'Private AC Sedan with Driver', 'Daily Breakfast & Monal Dinner', 'Faisal Mosque & Lok Virsa Tour', 'Margalla Trail Guided Walk', 'Airport / Station Pick & Drop'],
+        dayPlan: [
+          'Day 1: Arrival in Islamabad, Faisal Mosque visit & sunset dinner overlooking the city.',
+          'Day 2: Morning hike on Margalla Trail 5, Saidpur Heritage Village & Pakistan Monument.',
+          'Day 3: Lok Virsa Cultural Museum & Lake View Park leisure.'
+        ],
+        image: 'https://images.unsplash.com/photo-1608020932658-d0e19a69580b?auto=format&fit=crop&w=1000&q=85',
+        gallery: [
+          'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1000&q=85',
+        highlights: ['Faisal Mosque', 'Margalla Hills Trails', 'Daman-e-Koh Viewpoint', 'Pakistan Monument', 'Saidpur Heritage Village']
+      },
+      {
+        id: 'lahore',
+        category: 'cities',
+        seasons: ['spring', 'autumn', 'winter'],
+        region: 'Punjab • Cultural Heart of Pakistan',
+        title: 'Lahore',
+        price: 24000,
+        priceLabel: 'PKR 24,000',
+        perDayRate: 7800,
+        season: 'Nov – Mar',
+        stay: '3 Days / 2 Nights',
+        climate: 'Mild Heritage Winter (10°C – 24°C)',
+        keywords: ['lahore', 'mughal', 'history', 'heritage', 'fort', 'mosque', 'food', 'culture', 'city', 'winter'],
+        shortDesc: 'Centuries of Mughal heritage, Walled City bazaars, Badshahi Mosque, and vibrant culinary traditions.',
+        fullDesc: 'Lahore is an open-air museum of Mughal architecture and living artistry. Explore the red sandstone grandeur of Badshahi Mosque, the mirrored halls of Lahore Fort’s Sheesh Mahal, Wazir Khan Mosque’s intricate tilework, and historic food spots.',
+        packageIncludes: ['2 Nights Heritage Boutique Stay', 'Private AC Transport & Parking', 'Daily Breakfast & Rooftop Dinner', 'Walled City Rangeela Rickshaw Tour', 'Monument & Fort Entry Tickets', 'Expert Cultural Historian Guide'],
+        dayPlan: [
+          'Day 1: Badshahi Mosque, Lahore Fort Sheesh Mahal & evening rooftop dinner.',
+          'Day 2: Wazir Khan Mosque, Shahi Hammam & Delhi Gate Walled City walk.',
+          'Day 3: Shalimar Gardens, Lahore Museum & Anarkali Bazaar.'
+        ],
+        image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=85',
+        gallery: [
+          'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=80'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85',
+        highlights: ['Badshahi Mosque', 'Lahore Fort & Sheesh Mahal', 'Wazir Khan Mosque', 'Shalimar Gardens', 'Walled City Heritage Walk']
+      },
+      {
+        id: 'skardu',
+        category: 'mountains',
+        seasons: ['summer', 'autumn'],
+        region: 'Baltistan • Gateway to Eight-Thousanders',
+        title: 'Skardu & Deosai',
+        price: 56000,
+        priceLabel: 'PKR 56,000',
+        perDayRate: 9300,
+        season: 'May – Sep',
+        stay: '6 Days / 5 Nights',
+        climate: 'Cool High-Altitude (6°C – 20°C)',
+        keywords: ['skardu', 'deosai', 'baltistan', 'desert', 'lake', 'kachura', 'adventure', 'high altitude', 'summer', 'wildflowers'],
+        shortDesc: 'High-altitude cold desert dunes, Upper Kachura Lake, and wildflower plateaus of Deosai National Park.',
+        fullDesc: 'Skardu offers surreal contrasts: Sarfaranga Cold Desert dunes framed by snow peaks, mirror-still Shangrila and Upper Kachura lakes, and Deosai—known as the Land of Giants—blooming with wildflowers above 4,000 meters.',
+        packageIncludes: ['5 Nights Resort & Valley Stay', '4x4 Jeep for Deosai & Basho', 'Private Coaster / Prado Transfer', 'Daily Breakfast & BBQ Night', 'Shigar Fort & Kachura Access', 'Experienced Baltistan Guide'],
+        dayPlan: [
+          'Day 1–2: Scenic Indus Gorge journey to Skardu & Upper Kachura Lake.',
+          'Day 3: Full-day 4x4 expedition to Deosai Plains & Sheosar Lake.',
+          'Day 4: Shigar Fort, Sarfaranga Cold Desert & Manthoka Waterfall.',
+          'Day 5–6: Kharpocho Fort viewpoint & return journey.'
+        ],
+        image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=85',
+        gallery: [
+          'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=80'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1000&q=85',
+        highlights: ['Upper Kachura Lake', 'Deosai Plains', 'Sarfaranga Cold Desert', 'Shigar Fort', 'Manthoka Waterfall']
+      },
+      {
+        id: 'swat',
+        category: 'mountains',
+        seasons: ['spring', 'summer', 'autumn', 'winter'],
+        region: 'Khyber Pakhtunkhwa • Emerald Valley',
+        title: 'Swat & Kalam',
+        price: 32000,
+        priceLabel: 'PKR 32,000',
+        perDayRate: 8000,
+        season: 'Apr – Oct',
+        stay: '4 Days / 3 Nights',
+        climate: 'Refreshing Forest Breeze (10°C – 23°C)',
+        keywords: ['swat', 'kalam', 'mingora', 'forest', 'pine', 'river', 'mahodand', 'snow', 'malam jabba', 'family', 'nature'],
+        shortDesc: 'Pine-forested slopes, glacial rivers, Usho Forest, and alpine Mahodand Lake.',
+        fullDesc: 'Celebrated for emerald rivers and dense cedar forests, Swat Valley stretches from Mingora and Malam Jabba ski slopes up to Kalam’s Usho Forest and crystal-clear Mahodand Lake.',
+        packageIncludes: ['3 Nights Riverside Hotel Stay', 'Private AC Vehicle & Fuel', '4x4 Jeep to Mahodand Lake', 'Daily Breakfast & Trout Dinner', 'Malam Jabba Resort Visit', 'Family-Friendly Tour Captain'],
+        dayPlan: [
+          'Day 1: Drive via Swat Motorway, White Palace Marghazar & Malam Jabba.',
+          'Day 2: Bahrain riverside stop & arrival in Kalam Valley.',
+          'Day 3: Usho Pine Forest & glacial Mahodand Lake excursion.',
+          'Day 4: Kalam bazaar morning & return journey.'
+        ],
+        image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=85',
+        gallery: [
+          'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85',
+        highlights: ['Mahodand Lake', 'Usho Pine Forest', 'Malam Jabba', 'White Palace Marghazar', 'Kalam Riverbank']
+      },
+      {
+        id: 'naltar',
+        category: 'mountains',
+        seasons: ['summer', 'autumn'],
+        region: 'Gilgit-Baltistan • Alpine Sanctuary',
+        title: 'Naltar Valley',
+        price: 38000,
+        priceLabel: 'PKR 38,000',
+        perDayRate: 9200,
+        season: 'May – Oct',
+        stay: '4 Days / 3 Nights',
+        climate: 'Crisp Mountain Air (7°C – 19°C)',
+        keywords: ['naltar', 'gilgit', 'satrangi', 'blue lake', 'forest', 'meadows', 'peaceful', 'lake', 'alpine'],
+        shortDesc: 'Vibrant alpine lakes nestled inside dense spruce forests near Gilgit.',
+        fullDesc: 'Naltar is renowned for its emerald and cobalt lakes—Satrangi and Blue Lake—surrounded by tall pine forests, wooden summer pastures, and dramatic granite ridges.',
+        packageIncludes: ['3 Nights Pine Chalet & Gilgit Stay', '4x4 Jeep Safari to Naltar Lakes', 'Highway Transport from Islamabad', 'Daily Breakfast & Bonfire', 'Satrangi & Blue Lake Guided Visit', 'All Toll & National Park Fees'],
+        dayPlan: [
+          'Day 1: Islamabad to Chilas along the scenic Indus River.',
+          'Day 2: Gilgit arrival & 4x4 climb into Naltar Pine Sanctuary.',
+          'Day 3: Satrangi Lake, Blue Lake & Halpari Meadows photography.',
+          'Day 4: Return drive to Islamabad.'
+        ],
+        image: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1000&q=85',
+        gallery: [
+          'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85',
+        highlights: ['Satrangi Lake', 'Blue Lake', 'Pine Forest Meadows', 'Naltar Ski Slope', 'Halpari Meadows']
+      }
+    ];
+
+    const dynamicPlacesMap = {};
+
+    function formatTitleCase(str) {
+      return str
+        .trim()
+        .split(/\s+/)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(' ');
+    }
+
+    function createCustomPlaceObject(rawName) {
+      const title = formatTitleCase(rawName);
+      const id = 'custom-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      if (dynamicPlacesMap[id]) return dynamicPlacesMap[id];
+
+      const isBahawalpur = title.toLowerCase().includes('bahawalpur');
+      const isMultan = title.toLowerCase().includes('multan');
+      const isKarachi = title.toLowerCase().includes('karachi');
+      const isMurree = title.toLowerCase().includes('murree');
+
+      let region = 'Pakistan • Curated City & Tour Guide';
+      let shortDesc = `Explore ${title} with a complete custom tour package, local landmarks, comfortable hotel stay, and guided transport.`;
+      let fullDesc = `${title} is a distinctive destination in Pakistan offering local culture, landmarks, food stops, and scenic routes. JourneyAura prepares a tailored tour guide and all-inclusive travel package for ${title}.`;
+      let highlights = [`${title} Heritage & Landmarks`, 'Local Food & Bazaar Walk', 'Scenic Photo Spots', 'Guided City Transfer'];
+      let image = 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85';
+      let gallery = [
+        'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=80'
+      ];
+
+      if (isBahawalpur) {
+        region = 'Southern Punjab • Royal Cholistan Heritage';
+        shortDesc = 'Royal palaces, Sadiq Garh Palace, Noor Mahal, and golden Cholistan desert excursions around Bahawalpur.';
+        fullDesc = 'Bahawalpur is celebrated as the royal city of Nawabs, featuring Noor Mahal, Sadiq Garh Palace, Central Library, and easy access to Derawar Fort and Cholistan desert trails.';
+        highlights = ['Noor Mahal', 'Sadiq Garh Palace', 'Derawar Fort & Cholistan', 'Bahawalpur Central Library'];
+        image = 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85';
+      } else if (isMultan) {
+        region = 'Southern Punjab • City of Saints';
+        shortDesc = 'Historic shrines, Hussain Agahi bazaar, blue pottery crafts, and timeless cultural heritage in Multan.';
+        fullDesc = 'Known as the City of Saints, Multan features iconic architecture, Sufi shrines, vibrant local bazaars, and traditional Multani crafts.';
+        highlights = ['Historic Shrines of Multan', 'Hussain Agahi Bazaar', 'Multani Blue Pottery', 'Traditional Cuisine Tour'];
+        image = 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=85';
+      } else if (isKarachi) {
+        region = 'Sindh • Coastal Metropolis';
+        shortDesc = 'Arabian Sea coastline, Clifton & Hawke’s Bay beaches, historic architecture, and vibrant city food.';
+        fullDesc = 'Karachi blends coastal breezes along the Arabian Sea with colonial and modern landmarks, lively food streets, and cultural spots.';
+        highlights = ['Clifton & Coastal Drive', 'Quaid’s Mausoleum', 'Charna & Beach Views', 'Karachi Food Streets'];
+        image = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85';
+      } else if (isMurree) {
+        region = 'Punjab • Galiyat Pine Hills';
+        shortDesc = 'Cool pine-covered hills, Mall Road strolls, Kashmir Point views, and nearby Galiyat trails.';
+        fullDesc = 'Murree and the surrounding Galiyat hills offer cool mountain air, pine forests, and scenic viewpoints ideal for weekend and family getaways.';
+        highlights = ['Mall Road & Kashmir Point', 'Pine Forest Walk', 'Patriata / Patriata Ridge', 'Galiyat Scenic Drive'];
+        image = 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85';
+      }
+
+      const customObj = {
+        id,
+        category: isMurree ? 'mountains' : 'cities',
+        seasons: ['spring', 'autumn', 'winter'],
+        region,
+        title,
+        price: 26000,
+        priceLabel: 'PKR 26,000',
+        perDayRate: 8500,
+        season: 'Oct – Mar',
+        stay: '3 Days / 2 Nights',
+        climate: 'Pleasant Seasonal (14°C – 28°C)',
+        keywords: [title.toLowerCase(), 'pakistan', 'tour', 'city', 'place'],
+        shortDesc,
+        fullDesc,
+        packageIncludes: [
+          `2 Nights Comfortable Hotel in ${title}`,
+          'Private AC Vehicle & Fuel',
+          'Daily Breakfast & Local Dinner',
+          `Guided Sightseeing of ${highlights[0]}`,
+          'Dedicated Trip Coordinator',
+          'Flexible Custom Dates'
+        ],
+        dayPlan: [
+          `Day 1: Arrival in ${title}, hotel check-in & evening visit to ${highlights[0]}.`,
+          `Day 2: Full-day exploration of ${highlights[1]} and ${highlights[2]}.`,
+          `Day 3: Morning leisure at ${highlights[3]} & comfortable return.`
+        ],
+        image,
+        gallery,
+        fallback: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85',
+        highlights,
+        isDynamic: true
+      };
+
+      dynamicPlacesMap[id] = customObj;
+
+      // Also add to booking dropdown if not already there
+      const bookSelect = document.getElementById('bookPlace');
+      const optionValue = `${title} (PKR 26,000)`;
+      if (![...bookSelect.options].some(o => o.value === optionValue)) {
+        const opt = document.createElement('option');
+        opt.value = optionValue;
+        opt.textContent = `${title} — Custom Package (PKR 26,000)`;
+        bookSelect.appendChild(opt);
+      }
+
+      return customObj;
+    }
+
+    function getAllKnownPlaces() {
+      return [...baseDestinations, ...Object.values(dynamicPlacesMap)];
+    }
+
+    const seasonsData = {
+      spring: {
+        title: 'Blossom Season in the North & Pleasant Capital Days',
+        desc: 'In March and April, Hunza and Skardu fill with pink and white apricot blossoms, while Islamabad and Lahore enjoy pleasant weather ideal for sightseeing.',
+        places: ['Hunza Blossom', 'Islamabad Margalla Trails', 'Lahore Shalimar Gardens', 'Swat Valley'],
+        image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1000&q=80'
+      },
+      summer: {
+        title: 'High Mountain Passes & Alpine Lakes Open',
+        desc: 'From May to August, Deosai Plains, Khunjerab Pass, and Mahodand Lake open completely, making this the ideal high-altitude escape from the summer heat of the plains.',
+        places: ['Deosai National Park', 'Skardu Lakes', 'Kalam & Mahodand', 'Passu & Attabad'],
+        image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80'
+      },
+      autumn: {
+        title: 'Golden Foliage & Crystal Clear Mountain Skies',
+        desc: 'From September to November, the northern valleys turn shades of gold and crimson, offering clear skies and dramatic scenery ideal for photography.',
+        places: ['Golden Hunza', 'Shigar & Khaplu', 'Naltar Forests', 'Islamabad Autumn'],
+        image: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80'
+      },
+      winter: {
+        title: 'Royal Heritage Cities & Snow-Covered Pine Peaks',
+        desc: 'From December to February, Lahore, Islamabad, and southern heritage cities offer pleasant days for cultural walks, while Malam Jabba lets you enjoy winter snowfall.',
+        places: ['Lahore Walled City', 'Islamabad Heritage', 'Malam Jabba Snow', 'Murree & Galiyat'],
+        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80'
+      }
+    };
+
+    const itinerariesData = {
+      north: [
+        { day: 'Day 01 – 02 • Islamabad to Gilgit & Hunza (Est. PKR 62,000)', detail: 'Scenic Karakoram Highway drive along the Indus River with Rakaposhi Viewpoint stop and evening walk in Karimabad.' },
+        { day: 'Day 03 – 04 • Attabad Lake & Upper Hunza', detail: 'Boating on turquoise Attabad Lake, crossing Hussaini Suspension Bridge, and sunset at Passu Cones.' },
+        { day: 'Day 05 – 07 • Skardu & Deosai Plains', detail: 'Explore Upper Kachura Lake, Sarfaranga Cold Desert dunes, and historic Shigar Fort before return.' }
+      ],
+      cities: [
+        { day: 'Day 01 • Islamabad Serenity (Est. PKR 28,000)', detail: 'Morning hike on Margalla Trail 5, afternoon at Faisal Mosque, and panoramic sunset dinner at Daman-e-Koh.' },
+        { day: 'Day 02 • Lok Virsa & Saidpur Village', detail: 'Discover regional crafts at Lok Virsa Museum and dine amidst heritage stone architecture in Saidpur.' },
+        { day: 'Day 03 – 04 • Royal Mughal Lahore', detail: 'Guided heritage walk through Wazir Khan Mosque, Lahore Fort’s Sheesh Mahal, Badshahi Mosque, and Shalimar Gardens.' }
+      ],
+      swat: [
+        { day: 'Day 01 • Mingora & Malam Jabba (Est. PKR 26,000)', detail: 'Arrival in Swat Valley, visit White Palace Marghazar, and enjoy chairlift views over pine ridges at Malam Jabba.' },
+        { day: 'Day 02 • Kalam & Usho Forest', detail: 'Drive alongside the roaring Swat River into Kalam and walk through towering deodar trees in Usho Forest.' },
+        { day: 'Day 03 • Mahodand Alpine Lake', detail: 'Morning excursion to glacial Mahodand Lake surrounded by waterfalls and snow-dusted peaks.' }
+      ],
+      custom: []
+    };
+
+    const packingItems = [
+      { text: 'Original CNIC / Passport & Copies', checked: true },
+      { text: 'Layered Fleece & Windproof Jacket', checked: true },
+      { text: 'Comfortable Trail & Walking Shoes', checked: false },
+      { text: 'Power Bank (20,000mAh) & Chargers', checked: false },
+      { text: 'UV Sunglasses & High-SPF Sunscreen', checked: false },
+      { text: 'Reusable Insulated Water Bottle', checked: false },
+      { text: 'Personal First-Aid & Altitude Balm', checked: false },
+      { text: 'Offline Maps & Cash for Remote Valleys', checked: false }
+    ];
+
+    const reviewsData = [
+      {
+        name: 'Ayesha Siddiqui',
+        trip: 'Hunza Valley • 5 Days',
+        rating: '★★★★★',
+        comment: 'The Passu Cones and Attabad Lake route was smoothly planned, and the itinerary guide made every stop stress-free.'
+      },
+      {
+        name: 'Usman Tariq',
+        trip: 'Lahore & Islamabad • 3 Days',
+        rating: '★★★★★',
+        comment: 'Loved the heritage walk details in Lahore and the Margalla hills guide in Islamabad. Clean layout and easy planning.'
+      },
+      {
+        name: 'Zainab Farooq',
+        trip: 'Swat & Kalam • 4 Days',
+        rating: '★★★★★',
+        comment: 'Usho Forest and Mahodand Lake were unforgettable. The custom planner and packing checklist were super helpful.'
+      }
+    ];
+
+    let currentPlanKey = 'north';
+    let currentList = baseDestinations;
+
+    // Header scroll effect
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      mainHeader.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    // Scroll reveal observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3D tilt hover interaction on cards
+    function attachCardMotion() {
+      document.querySelectorAll('.place-card').forEach((card, idx) => {
+        card.style.animationDelay = `${idx * 0.07}s`;
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `translateY(-7px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'translateY(0) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    // Render Destinations
+    const grid = document.getElementById('destinationsGrid');
+    function renderDestinations(list = currentList) {
+      currentList = list;
+      grid.innerHTML = list.map(place => `
+        <article class="place-card ${place.isDynamic ? 'dynamic-match' : ''}">
+          <div class="card-img-wrap">
+            <img src="${place.image}" alt="${place.title}" onerror="this.src='${place.fallback}'" />
+            <div class="card-badges">
+              <span class="badge-light">${place.priceLabel}</span>
+              <span class="badge-season">${place.stay}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-region">${place.region}</div>
+            <h3>${place.title}</h3>
+            <p>${place.shortDesc}</p>
+            <div class="card-specs">
+              <div class="spec-item">
+                <span>Complete Package</span>
+                <strong>${place.priceLabel}</strong>
+              </div>
+              <div class="spec-item">
+                <span>Best Season</span>
+                <strong>${place.season}</strong>
+              </div>
+            </div>
+            <button class="card-btn" onclick="openFullGuide('${place.id}')">Explore Full Guide →</button>
+          </div>
+        </article>
+      `).join('');
+
+      attachCardMotion();
+    }
+
+    // Category Filter Buttons
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('aiMatchResult').classList.remove('show');
+        const filter = btn.dataset.filter;
+        renderDestinations(filter === 'all' ? baseDestinations : baseDestinations.filter(d => d.category === filter));
+      });
+    });
+
+    // Any-City / Any-Place Search (Creates & displays a card for any searched city/place!)
+    const citySearchInput = document.getElementById('citySearchInput');
+    const budgetFilterSelect = document.getElementById('budgetFilterSelect');
+    const moodSeason = document.getElementById('moodSeason');
+    const matchBtn = document.getElementById('matchBtn');
+    const resetMatchBtn = document.getElementById('resetMatchBtn');
+    const aiMatchResult = document.getElementById('aiMatchResult');
+
+    function runPackageSearch() {
+      const q = citySearchInput.value.trim();
+      const qLower = q.toLowerCase();
+      const s = moodSeason.value;
+      const allPlaces = getAllKnownPlaces();
+
+      if (!qLower) {
+        const seasonFiltered = s === 'any' ? baseDestinations : baseDestinations.filter(p => p.seasons.includes(s));
+        renderDestinations(seasonFiltered);
+        aiMatchResult.textContent = `✦ Showing ${seasonFiltered.length} curated tour package(s). Type any city or place name to view its guide!`;
+        aiMatchResult.classList.add('show');
+        return;
+      }
+
+      const words = qLower.split(/\s+/).filter(w => w.length >= 2);
+      const matched = allPlaces.filter(place => {
+        const matchesWord = words.some(w =>
+          place.title.toLowerCase().includes(w) ||
+          place.region.toLowerCase().includes(w) ||
+          place.keywords.some(k => k.includes(w) || w.includes(k)) ||
+          place.shortDesc.toLowerCase().includes(w)
+        );
+        const matchesSeason = s === 'any' || place.seasons.includes(s);
+        return matchesWord && matchesSeason;
+      });
+
+      if (matched.length > 0) {
+        renderDestinations(matched);
+        aiMatchResult.textContent = `✦ Showing ${matched.length} result(s) for "${q}" — Top pick: ${matched[0].title} (${matched[0].priceLabel}). Click "Explore Full Guide" for complete details.`;
+      } else {
+        const newlyCreated = createCustomPlaceObject(q);
+        renderDestinations([newlyCreated, ...baseDestinations.slice(0, 2)]);
+        aiMatchResult.textContent = `✦ Created instant tour package card for "${newlyCreated.title}" (${newlyCreated.priceLabel}, ${newlyCreated.stay}) along with popular nearby guides.`;
+      }
+      aiMatchResult.classList.add('show');
+    }
+
+    matchBtn.addEventListener('click', runPackageSearch);
+    citySearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runPackageSearch();
+      }
+    });
+
+    resetMatchBtn.addEventListener('click', () => {
+      citySearchInput.value = '';
+      budgetFilterSelect.value = '999999';
+      moodSeason.value = 'any';
+      aiMatchResult.classList.remove('show');
+      document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+      renderDestinations(baseDestinations);
+    });
+
+    // Full-Page Split Explore Guide (Works for both base and dynamically searched cities!)
+    const fullGuidePage = document.getElementById('fullGuidePage');
+    const guideSplitContent = document.getElementById('guideSplitContent');
+
+    window.openFullGuide = function(id) {
+      const place = getAllKnownPlaces().find(d => d.id === id);
+      if (!place) return;
+
+      guideSplitContent.innerHTML = `
+        <div class="guide-left-desc">
+          <div class="eyebrow text-anim-1">✦ ${place.region}</div>
+          <h1 class="text-anim-2">${place.title}</h1>
+          <p class="text-anim-3" style="color: var(--text-muted); font-size: 0.96rem;">
+            ${place.fullDesc}
+          </p>
+
+          <div class="guide-price-banner text-anim-3">
+            <div>
+              <span style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); display: block;">Complete Trip Package</span>
+              <div class="price-big">${place.priceLabel}</div>
+            </div>
+            <div>
+              <span style="font-size: 0.76rem; color: var(--text-muted); display: block;">Duration &amp; Season</span>
+              <strong>${place.stay} • ${place.season}</strong>
+            </div>
+            <button type="button" class="btn-gold" onclick="bookSelectedPackage('${place.title} (${place.priceLabel})')">
+              Book This Package →
+            </button>
+          </div>
+
+          <h4 style="font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-dark); margin-top: 1.1rem;">
+            What’s Included in Complete Package
+          </h4>
+          <ul class="guide-package-list text-anim-4">
+            ${place.packageIncludes.map(item => `<li>✓ ${item}</li>`).join('')}
+          </ul>
+
+          <h4 style="font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-dark); margin-bottom: 0.6rem;">
+            Day-by-Day Route Highlights
+          </h4>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; font-size: 0.89rem; color: var(--text-main);">
+            ${place.dayPlan.map(step => `<div style="padding: 0.62rem 0.82rem; background: var(--bg-page); border-left: 3px solid var(--gold); border-radius: 8px;">${step}</div>`).join('')}
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            ${place.highlights.map(h => `<span class="tag-pill">✦ ${h}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="guide-right-gallery">
+          <img class="guide-hero-vertical" src="${place.image}" alt="${place.title}" onerror="this.src='${place.fallback}'" />
+          <div class="guide-horizontal-row">
+            <img src="${place.gallery[0]}" alt="${place.title} View 1" onerror="this.src='${place.fallback}'" />
+            <img src="${place.gallery[1]}" alt="${place.title} View 2" onerror="this.src='${place.fallback}'" />
+          </div>
+        </div>
+      `;
+
+      fullGuidePage.classList.add('open');
+      fullGuidePage.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeFullGuide = function() {
+      fullGuidePage.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    window.bookSelectedPackage = function(pkgLabel) {
+      closeFullGuide();
+      const bookSelect = document.getElementById('bookPlace');
+      let found = false;
+      for (let i = 0; i < bookSelect.options.length; i++) {
+        if (bookSelect.options[i].value.includes(pkgLabel.split(' (')[0])) {
+          bookSelect.selectedIndex = i;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        const opt = document.createElement('option');
+        opt.value = pkgLabel;
+        opt.textContent = pkgLabel;
+        bookSelect.appendChild(opt);
+        bookSelect.value = pkgLabel;
+      }
+      document.getElementById('book-now').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Season Switcher
+    const seasonPanel = document.getElementById('seasonPanel');
+    function renderSeason(key = 'spring') {
+      const s = seasonsData[key];
+      seasonPanel.style.animation = 'none';
+      seasonPanel.offsetHeight;
+      seasonPanel.style.animation = 'panelFadeIn 0.45s ease';
+
+      seasonPanel.innerHTML = `
+        <div>
+          <h3 style="font-size: 1.85rem; color: var(--gold-dark); margin-bottom: 0.65rem;">${s.title}</h3>
+          <p style="color: #1f2937; font-size: 0.95rem;">${s.desc}</p>
+          <div class="season-highlights">
+            ${s.places.map(p => `<span>✦ ${p}</span>`).join('')}
+          </div>
+        </div>
+        <img src="${s.image}" alt="${s.title}" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80'" />
+      `;
+    }
+
+    document.querySelectorAll('.season-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderSeason(tab.dataset.season);
+      });
+    });
+
+    // Itineraries Switcher
+    const itineraryContent = document.getElementById('itineraryContent');
+    function setActiveItinTab(planKey) {
+      document.querySelectorAll('.itin-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.plan === planKey);
+      });
+    }
+
+    function renderItinerary(planKey = 'north') {
+      currentPlanKey = planKey;
+      setActiveItinTab(planKey);
+      itineraryContent.innerHTML = itinerariesData[planKey].map((item, i) => `
+        <div class="timeline-item" style="animation-delay: ${i * 0.08}s;">
+          <h4>${item.day}</h4>
+          <p>${item.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.itin-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.plan === 'custom' && !itinerariesData.custom.length) return;
+        renderItinerary(btn.dataset.plan);
+      });
+    });
+
+    // Frontend AI Custom Trip + Package Cost + Packing Generator
+    const generateAiPlanBtn = document.getElementById('generateAiPlanBtn');
+    const customTabBtn = document.getElementById('customTabBtn');
+
+    generateAiPlanBtn.addEventListener('click', () => {
+      const destId = document.getElementById('aiDestSelect').value;
+      const days = parseInt(document.getElementById('aiDaysSelect').value, 10);
+      const weather = document.getElementById('aiWeatherSelect').value;
+      const place = getAllKnownPlaces().find(d => d.id === destId) || baseDestinations[0];
+      const estTotal = (place.perDayRate * days).toLocaleString();
+
+      const generated = [];
+      for (let d = 1; d <= days; d++) {
+        const h1 = place.highlights[(d - 1) % place.highlights.length];
+        const h2 = place.highlights[d % place.highlights.length];
+        let note = 'Enjoy scenic viewpoints, local cuisine, and relaxed pace.';
+        if (d === 1) note = `Arrive in ${place.title}, check in, and take an easy acclimatization walk. (Complete ${days}-Day Package Est: PKR ${estTotal})`;
+        else if (d === days) note = `Morning photography at ${h1} followed by return journey and souvenir stop.`;
+        else note = `Explore ${h1} in the morning and ${h2} in the afternoon.`;
+
+        generated.push({
+          day: `Day ${String(d).padStart(2, '0')} • ${place.title} (${h1})`,
+          detail: note
+        });
+      }
+
+      itinerariesData.custom = generated;
+      customTabBtn.style.display = 'inline-block';
+      customTabBtn.textContent = `✦ ${days}-Day ${place.title} (PKR ${estTotal})`;
+      renderItinerary('custom');
+
+      const weatherExtras = {
+        mild: ['Light Cotton Layers & Sun Cap'],
+        cold: ['Thermal Base Layer & Heavy Fleece', 'Warm Wool Socks & Gloves'],
+        snow: ['Insulated Snow Jacket & Waterproof Boots', 'Thermal Gloves & Beanie']
+      };
+
+      (weatherExtras[weather] || []).forEach(itemText => {
+        if (!packingItems.some(p => p.text === itemText)) {
+          packingItems.push({ text: itemText, checked: false });
+        }
+      });
+
+      renderChecklist();
+      showTripStatus(`✦ Generated ${days}-day ${place.title} plan (Est. PKR ${estTotal}) & updated packing list!`);
+    });
+
+    // Share Link & Download Trip Summary
+    const shareTripBtn = document.getElementById('shareTripBtn');
+    const downloadSummaryBtn = document.getElementById('downloadSummaryBtn');
+    const tripActionStatus = document.getElementById('tripActionStatus');
+
+    function showTripStatus(msg) {
+      tripActionStatus.textContent = msg;
+      tripActionStatus.className = 'action-toast';
+      clearTimeout(window.__tripStatusTimer);
+      window.__tripStatusTimer = setTimeout(() => {
+        tripActionStatus.textContent = '';
+        tripActionStatus.className = '';
+      }, 3600);
+    }
+
+    shareTripBtn.addEventListener('click', async () => {
+      const shareUrl = window.location.href;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(shareUrl);
+          showTripStatus('✓ JourneyAura link copied to clipboard!');
+        } else {
+          showTripStatus('Link: ' + shareUrl);
+        }
+      } catch (err) {
+        showTripStatus('Link: ' + shareUrl);
+      }
+    });
+
+    downloadSummaryBtn.addEventListener('click', () => {
+      const planTitles = {
+        north: '7-Day Northern Explorer',
+        cities: '4-Day Lahore & Islamabad Heritage',
+        swat: '3-Day Swat & Kalam Escape',
+        custom: customTabBtn.textContent || 'Custom AI Trip Plan'
+      };
+
+      const selectedDays = (itinerariesData[currentPlanKey] || [])
+        .map(item => `- ${item.day}\n  ${item.detail}`)
+        .join('\n\n');
+
+      const packedList = packingItems
+        .map(item => `[${item.checked ? 'x' : ' '}] ${item.text}`)
+        .join('\n');
+
+      const summaryText =
+`JOURNEYAURA PAKISTAN TOUR — TRIP SUMMARY
+=========================================
+Selected Itinerary: ${planTitles[currentPlanKey]}
+
+DAY-BY-DAY PLAN:
+${selectedDays}
+
+PACKING ESSENTIALS:
+${packedList}
+`;
+
+      const blob = new Blob([summaryText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `JourneyAura-${currentPlanKey}-summary.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showTripStatus('✓ Trip summary downloaded!');
+    });
+
+    // Packing Checklist
+    const checkListEl = document.getElementById('checkList');
+    const packCountEl = document.getElementById('packCount');
+    const progressFillEl = document.getElementById('progressFill');
+
+    function renderChecklist() {
+      const doneCount = packingItems.filter(i => i.checked).length;
+      packCountEl.textContent = `${doneCount}/${packingItems.length}`;
+      progressFillEl.style.width = `${(doneCount / packingItems.length) * 100}%`;
+
+      checkListEl.innerHTML = packingItems.map((item, idx) => `
+        <label class="check-item ${item.checked ? 'done' : ''}">
+          <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePack(${idx})" />
+          <span>${item.text}</span>
+        </label>
+      `).join('');
+    }
+
+    window.togglePack = function(idx) {
+      packingItems[idx].checked = !packingItems[idx].checked;
+      renderChecklist();
+    };
+
+    // Booking Form Submission
+    const bookingForm = document.getElementById('bookingForm');
+    const bookFeedback = document.getElementById('bookFeedback');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bookName').value.trim();
+      const place = document.getElementById('bookPlace').value;
+      const days = document.getElementById('bookDays').value;
+      bookFeedback.textContent = `Thank you, ${name}! Your ${days}-day ${place} booking request is received—our team will contact you soon.`;
+      bookFeedback.classList.add('show');
+    });
+
+    // Reviews Render & Live Feedback Submission
+    const reviewsGrid = document.getElementById('reviewsGrid');
+    const reviewForm = document.getElementById('reviewForm');
+
+    function renderReviews() {
+      reviewsGrid.innerHTML = reviewsData.map((rev, idx) => `
+        <article class="review-card" style="animation-delay: ${idx * 0.08}s;">
+          <div class="review-stars">${rev.rating}</div>
+          <p class="review-text">“${rev.comment}”</p>
+          <div class="review-author">${rev.name}</div>
+          <div class="review-meta">${rev.trip}</div>
+        </article>
+      `).join('');
+    }
+
+    reviewForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('revName').value.trim();
+      const trip = document.getElementById('revTrip').value.trim();
+      const rating = document.getElementById('revRating').value;
+      const comment = document.getElementById('revComment').value.trim();
+
+      reviewsData.unshift({ name, trip, rating, comment });
+      renderReviews();
+      reviewForm.reset();
+    });
+
+    // Frontend AI Travel Assistant Chatbot
+    const chatToggleBtn = document.getElementById('chatToggleBtn');
+    const chatCloseBtn = document.getElementById('chatCloseBtn');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatBody = document.getElementById('chatBody');
+
+    chatToggleBtn.addEventListener('click', () => chatWindow.classList.toggle('open'));
+    chatCloseBtn.addEventListener('click', () => chatWindow.classList.remove('open'));
+
+    function addChatMessage(text, sender) {
+      const div = document.createElement('div');
+      div.className = `chat-msg ${sender}`;
+      div.textContent = text;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function getTravelAssistantReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes('price') || text.includes('package') || text.includes('budget') || text.includes('cost')) {
+        return 'Our complete packages start at PKR 22,000 (Islamabad 3 Days), PKR 24,000 (Lahore 3 Days), PKR 26,000 (Custom City Tours like Bahawalpur), PKR 32,000 (Swat 4 Days), PKR 48,000 (Hunza 5 Days), and PKR 56,000 (Skardu 6 Days).';
+      }
+      if (text.includes('hunza')) {
+        return 'Hunza Valley complete 5-day package is PKR 48,000 (Apr–Oct). Click "Explore Full Guide" on Hunza for full itinerary and inclusions.';
+      }
+      if (text.includes('skardu') || text.includes('deosai')) {
+        return 'Skardu & Deosai complete 6-day package is PKR 56,000 (May–Sep), including 4x4 Jeep expedition and resort stay.';
+      }
+      if (text.includes('swat') || text.includes('kalam')) {
+        return 'Swat & Kalam complete 4-day package is PKR 32,000, covering Malam Jabba, Kalam, Usho Forest, and Mahodand Lake.';
+      }
+      if (text.includes('lahore') || text.includes('islamabad')) {
+        return 'Islamabad (3 days) is PKR 22,000 and Lahore Heritage (3 days) is PKR 24,000—ideal between October and March.';
+      }
+      return 'Type any city or place in the search bar above—even new cities like Bahawalpur or Multan will generate a tour package card with a full guide!';
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      addChatMessage(val, 'user');
+      chatInput.value = '';
+      setTimeout(() => {
+        addChatMessage(getTravelAssistantReply(val), 'bot');
+      }, 250);
+    });
+
+    // Initial Render
+    renderDestinations(baseDestinations);
+    renderSeason('spring');
+    renderItinerary('north');
+    renderChecklist();
+    renderReviews();
+  </script>
+</body>
+</html>
